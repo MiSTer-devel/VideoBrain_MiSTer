@@ -56,7 +56,7 @@ See the [Information Manager Owner's Guide](../../docs/manual/information-manage
 
 ## APL/S: countdown
 
-[countdown.txt](countdown.txt) defines the original program `DOWN`. Enter each line at the APL/S prompt and press NEXT, or choose **Keyboard > Load Keyboard File** and load [countdown.vbk](countdown.vbk). `ENDE` finishes editing. Enter `DOWN` and press NEXT to run it. At `COUNT FROM`, enter `3` and NEXT. Expect 3, 2, 1, 0, then DONE, with a shrinking bar.
+[countdown.txt](countdown.txt) defines the original program `DOWN`. Enter each line at the APL/S prompt and press NEXT, or choose **Load VBK** and load [countdown.vbk](countdown.vbk). `ENDE` finishes editing. Enter `DOWN` and press NEXT to run it. At `COUNT FROM`, enter `3` and NEXT. Expect 3, 2, 1, 0, then DONE, with a shrinking bar.
 
 The countdown uses a short loop delay, not a real-time clock. Its steps are not exact seconds. Change the `5` in `WHIL K LT 5` to adjust the delay. Bar heights above 64 are clipped. Negative inputs are made positive and fractional inputs are rounded down.
 

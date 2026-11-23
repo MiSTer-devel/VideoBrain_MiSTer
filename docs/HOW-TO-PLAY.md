@@ -30,7 +30,7 @@ The core maps physical VideoBrain key positions. A cartridge can give those keys
 
 Letters, comma, and semicolon use their matching PC keys. The PC number row and numeric keypad map `1234567890` to VideoBrain positions `ZXCSDFWER/`. These aliases do not change SHIFT: use numeric mode when the software requires it; in letter mode they produce the corresponding letters (or `?` for `0`). Cartridge overlays can give these positions other meanings. Other symbols use the VideoBrain layout. SHIFT toggles in the BIOS, APL/S, and Financier; Timeshare uses held Shift. Follow each title's controls.
 
-**Keyboard > Esc Soft Reset > Off** disables keyboard Master Control to protect against accidental presses beside F1. **System > Master Control (Soft Reset)** remains available. Master Control can discard entered work; it is not a backspace.
+**System > Esc Soft Reset > Off** disables keyboard Master Control to protect against accidental presses beside F1. **System > Master Control (Soft Reset)** remains available. Master Control can discard entered work; it is not a backspace.
 
 The manuals' HIT or trigger button is MiSTer's **Fire**. Joystick numbers refer to the four VideoBrain sockets. Use **Joysticks > Calibrate Sticks** while a game is reading its joysticks. **Joysticks > Paired Sticks** can assign a controller's right stick and **Fire (Paired)** to a second socket. See [joystick setup](JOYSTICK.md).
 

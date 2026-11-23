@@ -31,11 +31,11 @@ See [accuracy and remaining work](docs/ACCURACY.md).
 | Load Cartridge | .vbc, .bin | [Cartridge assembly and mapping](docs/CARTRIDGES.md) |
 | Tapes > Mount Playback Tape | .vbt | [Read-only tape playback](docs/TAPE.md) |
 | Tapes > Mount Record Tape | .vbt | [Tape recording](docs/TAPE.md) |
-| Keyboard > Load Keyboard File | .vbk | [Automatic key entry and music](docs/KEYBOARD-INPUT.md) |
-| Printer > Mount Capture Image | .vbp | [Printer capture and export](docs/PRINTER.md) |
+| Load VBK | .vbk | [Automatic key entry and music](docs/KEYBOARD-INPUT.md) |
+| Printer > Mount Printer Image | .vbp | [Printer capture and export](docs/PRINTER.md) |
 
 - Tapes store user data, not software. Use the cartridge's SAVE/LOAD commands
-- Keyboard files: listings, text and music; [examples](examples/README.md) and [converters](tools/README.md#keyboard-files) provided. Any key cancels entry. Keyboard > OSD Aborts VBK controls cancellation when opening the menu
+- Keyboard files: listings, text and music; [examples](examples/README.md) and [converters](tools/README.md#keyboard-files) provided. Any key cancels entry. System > OSD Aborts VBK controls cancellation when opening the menu
 - Printer capture: Stop Capture and Save, wait for Ready, then unmount before export
 - Timeshare: [UART network bridge setup](docs/EXPANDER1.md#timeshare-over-uart). Mounted printer images support simultaneous modem use
 
@@ -74,7 +74,7 @@ See [accuracy and remaining work](docs/ACCURACY.md).
 ## Reset and status
 
 - Reset: power cycle; clears volatile memory, retains loaded ROMs
-- System > Master Control (Soft Reset) / Esc original reset key; software decides what to retain. Discards the APL/S program. Disable Esc with Keyboard > Esc Soft Reset > Off
+- System > Master Control (Soft Reset) / Esc original reset key; software decides what to retain. Discards the APL/S program. Disable Esc with System > Esc Soft Reset > Off
 - System > Info Messages > Off disable status popups, including errors
 
 ## Tools and building
