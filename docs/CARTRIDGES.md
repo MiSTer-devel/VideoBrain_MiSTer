@@ -1,14 +1,14 @@
 # Cartridge status
 
-All eighteen known cartridges are recognized. Current MiSTer coverage includes gameplay, APL/S programs, tape round trips and peripheral operations. Financier entry submission currently restarts the title. The table below lists recognized image sizes and slot devices. Information Manager exploration continues primarily to complete its manual. See [current accuracy and remaining work](ACCURACY.md).
+All eighteen known cartridges are recognized. Current MiSTer coverage includes gameplay, APL/S programs, tape round trips and peripheral operations. The table below lists recognized image sizes and slot devices. Information Manager exploration continues primarily to complete its manual. See [current accuracy and remaining work](ACCURACY.md).
 
-Known raw dumps are identified by CRC-32 and use the matching slot behavior. `--cart-type` and the OSD's System > Mapper Fallback setting apply only to unrecognized images: 0 standard, 1 Timeshare, 2 Money Minder, 3 CompLang, 4 Infoman, 5 4K RAM, 6 BASIC. Assembled APL/S and Information Manager images are also identified automatically.
+Known raw dumps are identified by CRC-32 and use the matching slot behavior. `--cart-type` and the OSD's System > Mapper Fallback setting apply only to unrecognized images: 0 standard, 1 Timeshare, 2 Money Minder, 3 CompLang, 4 Infoman, 5 4K RAM, 6 BASIC, 7 Financier. Assembled APL/S and Information Manager images are also identified automatically.
 
 [RIFF VBC cartridges](VBC.md) declare their mapping explicitly and take
 precedence over fingerprint detection and Mapper Fallback. Optional metadata
 does not change settings unless it supplies a defined, explicit declaration.
 
-Fingerprints for all sixteen released single-image cartridges come from MAME's [VideoBrain software list](https://github.com/mamedev/mame/blob/master/hash/vidbrain.xml).
+Fingerprints for fifteen released single-image cartridges come from MAME's [VideoBrain software list](https://github.com/mamedev/mame/blob/master/hash/vidbrain.xml). Financier's comes from Sean Riddle's complete 8K dump (2026); MAME lists only its 4K first half, which is still recognized as a standard image.
 
 ## Summary
 
@@ -17,7 +17,7 @@ Fingerprints for all sixteen released single-image cartridges come from MAME's [
 | Blackjack | 2K | standard |
 | Checkers | 4K | standard |
 | Demonstration | 4K | standard |
-| Financier | 4K | standard |
+| Financier | 8K | financier |
 | Gladiator | 4K | standard |
 | Lemonade Stand | 4K | standard |
 | Math Tutor 1 | 4K | standard |
@@ -84,7 +84,7 @@ previously examined software had not established volume control.
 
 ### Financier
 
-The title resets itself after pressing NEXT or typing for a bit due to an incomplete dump. The CPU calls `30F7` from `1C9F`, reads `FF` from the unmapped cartridge expansion window, and continues to the BIOS entry at `4000`. The published [disassembly](https://orphanedgames.com/videobrain/f8_programming/f8_source.htm) contains this call and further calls into `3000-3FFF`. A simple mirror of the 4K image would put `30F7` inside an instruction operand at `10F7`. The expected code and cartridge decoding for this region remain unverified.
+Financier is an 8K ROM: the first 4K maps at `1000-1FFF` and the second at `3000-3FFF`, with no cartridge RAM. Sean Riddle's complete 2026 dump supplies the second half, which code in the first half calls about 200 times (for example `30F7` from `1C9F`). The older 4K dump in MAME's list contains only the first half, so it still loads as a standard image but restarts at the BIOS entry `4000` when entry submission reaches the missing half.
 
 ## Slot device reference
 

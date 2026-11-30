@@ -143,7 +143,7 @@ localparam CONF_STR = {
 	"P2O[24],Reset on Load,On,Off;",
 	"P2O[44],BIOS Clock,Manual,Auto (RTC);",
 	"P2O[32],UART Output,Modem,Printer;",
-	"P2O[11:9],Mapper Fallback,Standard,Timeshare,Money Minder,APL/S,Info. Manager,4K RAM,BASIC;",
+	"P2O[11:9],Mapper Fallback,Standard,Timeshare,Money Minder,APL/S,Info. Manager,4K RAM,BASIC,Financier;",
 	"P2O[29],Esc Soft Reset,On,Off;",
 	"P2-;",
 	"DAP2R[28],Unload Cartridge;",
