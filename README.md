@@ -14,6 +14,7 @@ See [accuracy and remaining work](docs/ACCURACY.md).
 
 - Core: latest .rbf from [releases](releases) in /media/fat/_Computers
 - ROMs and media: /media/fat/games/VideoBrain
+- Creating tape and printer images from the OSD requires [MiSTer Main 20261203](https://github.com/MiSTer-devel/Main_MiSTer/blob/master/releases/MiSTer_20261203) or later
 - boot0.rom: required BIOS; combine the two dumps below with the [BIOS tool](tools/README.md#bios)
 - boot1.rom: Expander 1 firmware; required for Information Manager, Timeshare and tape operation. Also loadable from the OSD
 
@@ -31,8 +32,10 @@ See [accuracy and remaining work](docs/ACCURACY.md).
 | Load Cartridge | .vbc, .bin | [Cartridge assembly and mapping](docs/CARTRIDGES.md) |
 | Tapes > Mount Playback Tape | .vbt | [Read-only tape playback](docs/TAPE.md) |
 | Tapes > Mount Record Tape | .vbt | [Tape recording](docs/TAPE.md) |
+| Tapes > Create New Tape | .vbt | [Create a blank recording image](docs/TAPE.md) |
 | Load VBK | .vbk | [Automatic key entry and music](docs/KEYBOARD-INPUT.md) |
 | Printer > Mount Printer Image | .vbp | [Printer capture and export](docs/PRINTER.md) |
+| Printer > New Printer Image | .vbp | [Create a blank capture image](docs/PRINTER.md) |
 
 - Tapes store user data, not software. Use the cartridge's SAVE/LOAD commands
 - Keyboard files: listings, text and music; [examples](examples/README.md) and [converters](tools/README.md#keyboard-files) provided. Any key cancels entry. System > OSD Aborts VBK controls cancellation when opening the menu
