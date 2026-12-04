@@ -84,11 +84,11 @@ previously examined software had not established volume control.
 
 ### Financier
 
-Financier is an 8K ROM: the first 4K maps at `1000-1FFF` and the second at `3000-3FFF`, with no cartridge RAM. Sean Riddle's complete 2026 dump supplies the second half, which code in the first half calls about 200 times (for example `30F7` from `1C9F`). The older 4K dump in MAME's list contains only the first half, so it still loads as a standard image but restarts at the BIOS entry `4000` when entry submission reaches the missing half.
+Use Sean Riddle's complete 8,192-byte dump (CRC-32 `5237F97B`) with VideoBrain 20261203 or later. The first 4 KiB maps at `1000-1FFF` and the second at `3000-3FFF`. Financier has no cartridge RAM. The older 4 KiB dump contains only the first half. It loads as a standard image and can show the opening screen, but entry submission can restart at the BIOS entry `4000` when it reaches the missing code.
 
 ## Slot device reference
 
-From MAME `bus/vidbrain/`. `/CS1` is 1000-17FF and `/CS2` is 1800-1FFF.
+`/CS1` is 1000-17FF and `/CS2` is 1800-1FFF. See MAME `bus/vidbrain/` for the original slot device reference.
 
 | Mapper | CS1 | CS2 | 3000-3FFF |
 |---|---|---|---|
@@ -97,6 +97,7 @@ From MAME `bus/vidbrain/`. `/CS1` is 1000-17FF and `/CS2` is 1800-1FFF.
 | money_minder | 4K ROM | 4K ROM | 1K RAM at 3800, mirrored |
 | info_manager | 2K ROM | 1K RAM | ROM |
 | comp_language | 2K ROM, bank writes | ROM to 1BFF, RAM at 1C00 | banked ROM |
+| financier | First 2 KiB of lower ROM | Second 2 KiB of lower ROM | Upper 4 KiB ROM |
 
 ## BASIC homebrew mapping
 
