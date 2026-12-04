@@ -595,6 +595,9 @@ BEGIN
         ELSIF cart_size = to_unsigned(16#2000#, cart_size'length) AND
               (NOT cart_crc) = CART_CRC_FINANCIER THEN
           cart_auto_type <= to_unsigned(CART_FINANCIER, 8);
+        ELSIF cart_size = to_unsigned(16#4000#, cart_size'length) AND
+              (NOT cart_crc) = CART_CRC_BASIC_22 THEN
+          cart_auto_type <= to_unsigned(CART_BASIC, 8);
         ELSIF is_standard_cart(cart_crc, cart_size) THEN
           cart_auto_type <= to_unsigned(CART_STD, 8);
         END IF;
