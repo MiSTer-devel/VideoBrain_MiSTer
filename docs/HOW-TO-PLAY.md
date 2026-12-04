@@ -68,6 +68,8 @@ Type `1+1` using the VideoBrain symbol positions, then F3 to evaluate it. For en
 
 ### Financier
 
+Use the [complete 8 KiB Financier dump](CARTRIDGES.md#financier) with VideoBrain 20261203 or later.
+
 Enter a function name from the opening menu, or a formula, then F3 (NEXT). SHIFT toggles the cursor's U/L mode. F1 (BACK) corrects an entry; F5 (ERASE) discards the current formula. F2 and F4 are ignored. The manual's p. 4 shows the keyboard and explains the special keys.
 
 ![Financier keyboard and special keys](../images/controls/financier.jpg)

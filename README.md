@@ -44,6 +44,8 @@ See [accuracy and remaining work](docs/ACCURACY.md).
 
 ## Keyboard
 
+![VideoBrain Keyboard](images\VB_Keyboard.gif)
+
 | PC key | VideoBrain key |
 | --- | --- |
 | Space | RUN/STOP |
@@ -56,7 +58,7 @@ See [accuracy and remaining work](docs/ACCURACY.md).
 
 - SHIFT: toggle in the BIOS and most software; held in Timeshare. The PC keyboard's Caps Lock LED lights in upper SHIFT mode while the software keeps the BIOS SHIFT state (BIOS, APL/S and most cartridges)
 - Numbers: number row and keypad alias the VideoBrain numeric positions; select the software's numeric/SHIFT mode first
-- [Original keyboard, cartridge overlays and software instructions](docs/HOW-TO-PLAY.md)
+- [Cartridge overlays and software instructions](docs/HOW-TO-PLAY.md)
 
 ## Joysticks
 
