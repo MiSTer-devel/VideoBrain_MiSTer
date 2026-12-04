@@ -546,6 +546,13 @@ test-fetcher-bus:
 
 .PHONY: test-fetcher-bus
 
+.PHONY: test-patent-scroll
+test-patent-scroll:
+	$(call check_input,SCROLL_CART)
+	@mkdir -p out/patent_scroll
+	$(GHDL) -a --std=08 --workdir=out/patent_scroll -Wno-hide $(VHD_SRC) tests/tb_patent_scroll.vhd
+	$(GHDL) -r --std=08 --workdir=out/patent_scroll tb_patent_scroll --assert-level=error --ieee-asserts=disable -gcart_file="$(SCROLL_CART)"
+
 test-cpu-audio:
 	@mkdir -p out/cpu_audio
 	$(GHDL) -a --std=08 --workdir=out/cpu_audio $(RTL)/f8/base_pack.vhd \

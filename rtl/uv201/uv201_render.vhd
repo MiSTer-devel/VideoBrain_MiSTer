@@ -29,6 +29,7 @@ ENTITY uv201_render IS
     four_level_intensity : IN std_logic := '0';
     x_zoom     : IN std_logic;
     video_en   : IN std_logic;
+    composer_visible : IN std_logic := '1';
 
     ce_pix : OUT std_logic;
     idx    : OUT std_logic_vector(4 DOWNTO 0);
@@ -186,7 +187,8 @@ BEGIN
 
   obj_idx <= obj_color WHEN in_object = '1' AND obj_bit = '1'
              ELSE background(4 DOWNTO 0);
-  idx_c   <= obj_idx XOR final_mod(4 DOWNTO 0);
+  idx_c   <= obj_idx XOR final_mod(4 DOWNTO 0) WHEN composer_visible = '1' ELSE
+             (OTHERS => '0');
 
   intensity <= idx_c(4 DOWNTO 3) WHEN four_level_intensity = '1' ELSE
                idx_c(4) & idx_c(4);
@@ -201,7 +203,7 @@ BEGIN
   g_c <= on_l WHEN idx_c(1) = '1' ELSE off_l;
   b_c <= on_l WHEN idx_c(2) = '1' ELSE off_l;
 
-  show <= active AND video_en;
+  show <= active AND video_en AND composer_visible;
 
   ce_pix <= ce_pix_l;
   idx    <= idx_l;

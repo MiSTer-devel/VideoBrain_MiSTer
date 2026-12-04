@@ -21,6 +21,7 @@ ENTITY videobrain_core IS
     timing_reset_na : IN std_logic := '0';
     progressive : IN std_logic := '0';
     four_level_intensity : IN std_logic := '0';
+    patent_scroll : IN std_logic := '0';
     rtc_clock_enable : IN std_logic := '0';
     rtc_time_valid : IN std_logic := '0';
     rtc_time : IN unsigned(55 DOWNTO 0) := (OTHERS => '0');
@@ -169,6 +170,10 @@ ARCHITECTURE rtl OF videobrain_core IS
   SIGNAL hblank_l, vblank_l : std_logic;
   SIGNAL hpos_l : unsigned(7 DOWNTO 0);
   SIGNAL final_mod_l, background_l : uv8;
+  SIGNAL x_offset_reg, y_offset_reg : uv8;
+  SIGNAL x_offset_l, y_offset_l : uv8 := (OTHERS => '0');
+  SIGNAL composer_y : unsigned(8 DOWNTO 0);
+  SIGNAL composer_visible : std_logic;
 
   SIGNAL io_addr  : uv8;
   SIGNAL io_rd    : std_logic;
@@ -429,6 +434,8 @@ BEGIN
       uv_y_int       => uv_y_int_l,
       uv_final_mod   => final_mod_l,
       uv_background  => background_l,
+      uv_x_offset    => x_offset_reg,
+      uv_y_offset    => y_offset_reg,
       uv_obj_addr    => uv_obj_addr,
       uv_obj_rdata   => uv_obj_rdata,
       dl_addr        => dl_addr,
@@ -583,6 +590,28 @@ BEGIN
     END IF;
   END PROCESS;
 
+  -- Apply offset writes at horizontal blank so a line uses one pair of offsets.
+  PROCESS (clk, machine_reset_na) IS
+  BEGIN
+    IF machine_reset_na = '0' THEN
+      x_offset_l <= (OTHERS => '0');
+      y_offset_l <= (OTHERS => '0');
+    ELSIF rising_edge(clk) THEN
+      IF hblank_rising = '1' THEN
+        IF patent_scroll = '1' THEN
+          x_offset_l <= x_offset_reg;
+          y_offset_l <= y_offset_reg;
+        ELSE
+          x_offset_l <= (OTHERS => '0');
+          y_offset_l <= (OTHERS => '0');
+        END IF;
+      END IF;
+    END IF;
+  END PROCESS;
+
+  composer_visible <= to_std_logic(vpos_l >= resize(y_offset_l, vpos_l'length));
+  composer_y <= vpos_l - resize(y_offset_l, vpos_l'length);
+
   u_fetcher : ENTITY work.uv201_fetcher
     PORT MAP (
       clk           => clk,
@@ -590,10 +619,11 @@ BEGIN
       brclk_ena     => brclk_ena_l,
       line_start    => line_start_l,
       fifo_clear    => hblank_rising,
-      vpos          => vpos_l,
-      video_en      => uv_o_enb,
+      vpos          => composer_y,
+      video_en      => uv_o_enb AND composer_visible,
       list_a        => uv_o_a_b,
       x_zoom        => x_zoom_l,
+      x_offset      => x_offset_l,
       y_zoom        => y_zoom_l,
       obj_addr      => uv_obj_addr,
       obj_rdata     => uv_obj_rdata,
@@ -641,6 +671,7 @@ BEGIN
       four_level_intensity => four_level_intensity,
       x_zoom     => x_zoom_l,
       video_en   => uv_o_enb,
+      composer_visible => composer_visible,
       ce_pix     => ce_pix,
       idx        => vid_idx,
       r          => vid_r,

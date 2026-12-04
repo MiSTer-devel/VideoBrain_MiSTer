@@ -44,6 +44,8 @@ ENTITY sys_bus IS
     uv_y_int    : OUT uv8;
     uv_final_mod : OUT uv8;
     uv_background: OUT uv8;
+    uv_x_offset : OUT uv8;
+    uv_y_offset : OUT uv8;
 
     uv_obj_addr  : IN  uv8;
     uv_obj_rdata : OUT uv8;
@@ -363,6 +365,8 @@ BEGIN
       y_int       => uv_y_int,
       final_mod   => uv_final_mod,
       background  => uv_background,
+      x_offset    => uv_x_offset,
+      y_offset    => uv_y_offset,
       obj_addr    => uv_obj_addr,
       obj_rdata   => uv_obj_rdata
       );

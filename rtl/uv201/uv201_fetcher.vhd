@@ -23,6 +23,7 @@ ENTITY uv201_fetcher IS
     -- x zoom doubles pixels and object start column
     x_zoom     : IN  std_logic;
     y_zoom     : IN  std_logic;
+    x_offset   : IN  uv8 := (OTHERS => '0');
 
     obj_addr   : OUT uv8;
     obj_rdata  : IN  uv8;
@@ -145,7 +146,7 @@ BEGIN
     VARIABLE span_v   : natural RANGE 0 TO 510;
     VARIABLE height_t : natural RANGE 0 TO 128;
     VARIABLE y_t      : natural RANGE 0 TO 511;
-    VARIABLE xstart_v : natural RANGE 0 TO 510;
+    VARIABLE xstart_v : natural RANGE 0 TO 765;
     VARIABLE row_v    : natural RANGE 0 TO 511;
     VARIABLE width_v  : natural RANGE 0 TO 32;
     VARIABLE base_v   : unsigned(12 DOWNTO 0);
@@ -259,9 +260,11 @@ BEGIN
             ELSE
               xstart_v := to_integer(x_l);
             END IF;
+            xstart_v := xstart_v + to_integer(x_offset);
 
             IF to_integer(vpos) >= y_v AND
                to_integer(vpos) < y_v + span_v AND
+               (x_offset = 0 OR xstart_v < VISAREA_WIDTH) AND
                xstart_v >= xdelta_l THEN
 
               IF y_zoom = '1' THEN

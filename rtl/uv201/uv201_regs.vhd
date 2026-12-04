@@ -37,6 +37,8 @@ ENTITY uv201_regs IS
 
     final_mod  : OUT uv8;
     background : OUT uv8;
+    x_offset   : OUT uv8;
+    y_offset   : OUT uv8;
 
     obj_addr  : IN  uv8;
     obj_rdata : OUT uv8
@@ -51,6 +53,7 @@ ARCHITECTURE rtl OF uv201_regs IS
   SIGNAL r_y_int : uv8 := (OTHERS => '0');
   SIGNAL r_fmod  : uv8 := (OTHERS => '0');
   SIGNAL r_bg    : uv8 := (OTHERS => '0');
+  SIGNAL r_x_offset, r_y_offset : uv8 := (OTHERS => '0');
   SIGNAL r_cmd   : uv8 := (OTHERS => '0');
 
   SIGNAL r_freeze_x : uv8 := (OTHERS => '0');
@@ -73,6 +76,8 @@ BEGIN
       r_y_int    <= (OTHERS => '0');
       r_fmod     <= (OTHERS => '0');
       r_bg       <= (OTHERS => '0');
+      r_x_offset <= (OTHERS => '0');
+      r_y_offset <= (OTHERS => '0');
       r_cmd      <= (OTHERS => '0');
       r_freeze_x <= (OTHERS => '0');
       r_freeze_y <= (OTHERS => '0');
@@ -85,6 +90,10 @@ BEGIN
           r_y_int <= reg_wdata;
         ELSIF unsigned(reg_addr) = to_unsigned(REG_FINAL_MOD, 8) THEN
           r_fmod <= "000" & reg_wdata(4 DOWNTO 0);
+        ELSIF unsigned(reg_addr) = to_unsigned(REG_X_OFFSET, 8) THEN
+          r_x_offset <= reg_wdata;
+        ELSIF unsigned(reg_addr) = to_unsigned(REG_Y_OFFSET, 8) THEN
+          r_y_offset <= reg_wdata;
         ELSIF unsigned(reg_addr) = to_unsigned(REG_BACKGROUND, 8) THEN
           r_bg <= "000" & reg_wdata(4 DOWNTO 0);
         ELSIF unsigned(reg_addr) = to_unsigned(REG_COMMAND, 8) THEN
@@ -140,5 +149,7 @@ BEGIN
   y_int     <= r_y_int;
   final_mod <= r_fmod;
   background <= r_bg;
+  x_offset <= r_x_offset;
+  y_offset <= r_y_offset;
 
 END ARCHITECTURE rtl;
