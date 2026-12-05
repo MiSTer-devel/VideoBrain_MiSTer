@@ -101,7 +101,8 @@ ARCHITECTURE rtl OF sys_bus IS
              hash = CART_CRC_WORDWISE2 OR
              hash = CART_CRC_VIDEOARTIST OR
              hash = CART_CRC_PINBALL OR
-             hash = CART_CRC_BLACKJACK;
+             hash = CART_CRC_BLACKJACK OR
+             hash = CART_CRC_DVD_BOUNCE;
     ELSIF size = to_unsigned(16#1000#, size'length) THEN
       RETURN hash = CART_CRC_MATHTUTOR1 OR
              hash = CART_CRC_LEMONADE OR
