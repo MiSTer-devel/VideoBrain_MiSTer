@@ -7,7 +7,7 @@ USE work.base_pack.ALL;
 USE work.uv202_pack.ALL;
 
 ENTITY tb_patent_demo IS
-  GENERIC (cart_file : string);
+  GENERIC (cart_file : string; scenario : natural RANGE 0 TO 2 := 0);
 END ENTITY;
 
 ARCHITECTURE test OF tb_patent_demo IS
@@ -20,35 +20,55 @@ ARCHITECTURE test OF tb_patent_demo IS
   SIGNAL hpos, vid_r, vid_g, vid_b : uv8;
   SIGNAL vpos : unsigned(8 DOWNTO 0);
 
-  TYPE glyph_t IS ARRAY (0 TO 7) OF std_logic_vector(7 DOWNTO 0);
-  CONSTANT p : glyph_t := (x"78", x"44", x"44", x"78", x"40", x"40", x"40", x"00");
-  CONSTANT a : glyph_t := (x"38", x"44", x"44", x"7C", x"44", x"44", x"44", x"00");
-  CONSTANT t : glyph_t := (x"7C", x"10", x"10", x"10", x"10", x"10", x"10", x"00");
-  CONSTANT e : glyph_t := (x"7C", x"40", x"40", x"78", x"40", x"40", x"7C", x"00");
-  CONSTANT n : glyph_t := (x"44", x"64", x"64", x"54", x"4C", x"4C", x"44", x"00");
-  CONSTANT d : glyph_t := (x"78", x"44", x"44", x"44", x"44", x"44", x"78", x"00");
-  CONSTANT m : glyph_t := (x"44", x"6C", x"54", x"54", x"44", x"44", x"44", x"00");
-  CONSTANT o : glyph_t := (x"38", x"44", x"44", x"44", x"44", x"44", x"38", x"00");
-  TYPE word_t IS ARRAY (natural RANGE <>) OF glyph_t;
-  CONSTANT title  : word_t := (p, a, t, e, n, t);
-  CONSTANT levels : word_t := (d, e, m, o);
-
-  TYPE position_t IS RECORD
-    dx, dy, sx, sy : natural;
-  END RECORD;
-  TYPE script_t IS ARRAY (natural RANGE <>) OF position_t;
-  -- Fast ROM: two steps each way, one field per position.
-  CONSTANT frames : script_t := (
-    (0, 0, 1, 1),
-    (0, 0, 1, 1), (1, 0, 1, 1), (2, 0, 1, 1), (1, 0, 1, 1),
-    (0, 0, 1, 1), (0, 1, 1, 1), (0, 2, 1, 1), (0, 1, 1, 1),
-    (0, 0, 4, 1), (0, 0, 1, 4),
-    (0, 0, 2, 2), (1, 1, 2, 2), (2, 2, 2, 2), (1, 1, 2, 2),
-    (0, 0, 1, 1)
+  TYPE bitmap_t IS ARRAY (0 TO 6) OF std_logic_vector(23 DOWNTO 0);
+  CONSTANT logo : bitmap_t := (
+    "111100111110100010011100", "100010100000110110100010",
+    "100010100000101010100010", "100010111100101010100010",
+    "100010100000100010100010", "100010100000100010100010",
+    "111100111110100010011100"
   );
 
-  TYPE level_t IS ARRAY (0 TO 3) OF uv8;
-  CONSTANT brightness : level_t := (x"A0", x"C0", x"E0", x"FF");
+  TYPE pose_t IS RECORD
+    x, y : integer;
+    style : natural;
+  END RECORD;
+  TYPE flight_t IS ARRAY (natural RANGE <>) OF pose_t;
+
+  FUNCTION flight_for(test_case : natural) RETURN flight_t IS
+  BEGIN
+    CASE test_case IS
+      WHEN 0 =>
+        -- Shipping ROM: right wall, then top wall.
+        RETURN ((165, 26, 0), (166, 25, 0), (167, 24, 0), (168, 23, 0),
+                (169, 22, 0), (147, 21, 1), (146, 20, 1), (145, 19, 1),
+                (144, 18, 1), (143, 17, 2), (142, 18, 2));
+      WHEN 1 =>
+        -- Alternate start: left wall, then bottom wall.
+        RETURN ((1, 244, 0), (0, 245, 0), (-1, 246, 0), (-2, 247, 0),
+                (-3, 248, 0), (-4, 249, 1), (-3, 250, 1), (-2, 251, 1),
+                (-1, 252, 2), (0, 251, 2), (1, 250, 2));
+      WHEN OTHERS =>
+        -- A corner reverses both axes and advances the style just once.
+        RETURN ((165, 22, 0), (166, 21, 0), (167, 20, 0), (168, 19, 0),
+                (169, 18, 0), (147, 17, 1), (146, 18, 1));
+    END CASE;
+  END FUNCTION;
+
+  CONSTANT flight : flight_t := flight_for(scenario);
+
+  TYPE style_t IS RECORD
+    sx, sy : positive;
+    idx : natural;
+    red, green, blue : uv8;
+  END RECORD;
+  TYPE palette_t IS ARRAY (0 TO 3) OF style_t;
+  CONSTANT styles : palette_t := (
+    (1, 1, 31, x"FF", x"FF", x"FF"),
+    (2, 2, 22, x"80", x"E0", x"E0"),
+    (1, 2, 11, x"C0", x"C0", x"40"),
+    (2, 1, 5, x"A0", x"00", x"A0")
+  );
+
 BEGIN
   clk <= NOT clk AFTER 5 ns;
 
@@ -113,20 +133,22 @@ BEGIN
     VARIABLE frame : natural := 0;
     VARIABLE started : boolean := false;
     VARIABLE previous_field : std_logic;
-    VARIABLE x, y, column, row, letter, bit_number : integer;
+    VARIABLE x, y, column, row : integer;
+    VARIABLE style : style_t;
     VARIABLE expected_idx : natural;
-    VARIABLE expected_rgb : uv8;
+    VARIABLE r, g, b : uv8;
   BEGIN
     WAIT UNTIL rising_edge(clk);
-    ASSERT now < 45 ms
+    ASSERT now < 34 ms
       REPORT "Patent demo timed out in field" & natural'IMAGE(frame) SEVERITY failure;
     IF video_en = '1' AND NOT started THEN
       started := true;
       previous_field := field;
     END IF;
     IF started AND previous_field /= field THEN
-      IF frame = frames'HIGH THEN
-        REPORT "Patent demo letters, one-dot/line scroll, zoom and four RGB levels passed";
+      IF frame = flight'HIGH THEN
+        REPORT "Patent demo clipping, reversals, hue and zoom passed for scenario" &
+               natural'IMAGE(scenario);
         std.env.stop;
       END IF;
       frame := frame + 1;
@@ -134,34 +156,28 @@ BEGIN
     END IF;
 
     IF started AND ce_pix = '1' AND vid_de = '1' THEN
-      x := to_integer(hpos) - HBLANK_END - 1 - frames(frame).dx;
-      y := to_integer(vpos) - frames(frame).dy;
+      style := styles(flight(frame).style);
+      x := to_integer(hpos) - HBLANK_END - 1 - flight(frame).x;
+      y := to_integer(vpos) - flight(frame).y;
       expected_idx := 0;
-      expected_rgb := x"00";
+      r := x"00"; g := x"00"; b := x"00";
 
-      IF x >= 0 THEN
-        column := x / frames(frame).sx;
-        letter := column / 8;
-        bit_number := 7 - (column MOD 8);
-        IF y >= 54 AND y < 54 + 8 * frames(frame).sy AND letter < title'LENGTH THEN
-          row := (y - 54) / frames(frame).sy;
-          IF title(letter)(row)(bit_number) = '1' THEN
-            expected_idx := 31;
-            expected_rgb := brightness(3);
-          END IF;
-        ELSIF y >= 114 AND y < 114 + 8 * frames(frame).sy AND letter < levels'LENGTH THEN
-          row := (y - 114) / frames(frame).sy;
-          IF levels(letter)(row)(bit_number) = '1' THEN
-            expected_idx := 7 + 8 * letter;
-            expected_rgb := brightness(letter);
+      IF x >= 0 AND y >= 0 THEN
+        column := x / style.sx;
+        row := y / style.sy;
+        IF column < 24 AND row < logo'LENGTH THEN
+          IF logo(row)(23 - column) = '1' THEN
+            expected_idx := style.idx;
+            r := style.red; g := style.green; b := style.blue;
           END IF;
         END IF;
       END IF;
 
-      ASSERT unsigned(vid_idx) = expected_idx AND
-             vid_r = expected_rgb AND vid_g = expected_rgb AND vid_b = expected_rgb
+      ASSERT unsigned(vid_idx) = expected_idx AND vid_r = r AND vid_g = g AND vid_b = b
         REPORT "Wrong demo pixel in field" & natural'IMAGE(frame) &
-               " at H" & natural'IMAGE(to_integer(hpos)) & " V" & natural'IMAGE(to_integer(vpos))
+               " at H" & natural'IMAGE(to_integer(hpos)) & " V" & natural'IMAGE(to_integer(vpos)) &
+               ", expected index" & natural'IMAGE(expected_idx) &
+               ", got" & natural'IMAGE(to_integer(unsigned(vid_idx)))
         SEVERITY failure;
     END IF;
   END PROCESS;
