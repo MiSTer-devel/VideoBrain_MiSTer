@@ -561,6 +561,13 @@ test-patent-zoom:
 	$(GHDL) -r --std=08 --workdir=out/patent_zoom tb_patent_zoom --assert-level=error --ieee-asserts=disable -gcart_file="$(ZOOM_CART)"
 	$(GHDL) -r --std=08 --workdir=out/patent_zoom tb_patent_zoom --assert-level=error --ieee-asserts=disable -gcart_file="$(ZOOM_CART)" -gcheck_patent=false
 
+.PHONY: test-patent-demo
+test-patent-demo:
+	$(call check_input,DEMO_CART)
+	@mkdir -p out/patent_demo
+	$(GHDL) -a --std=08 --workdir=out/patent_demo -Wno-hide $(VHD_SRC) tests/tb_patent_demo.vhd
+	$(GHDL) -r --std=08 --workdir=out/patent_demo tb_patent_demo --assert-level=error --ieee-asserts=disable -gcart_file="$(DEMO_CART)"
+
 test-cpu-audio:
 	@mkdir -p out/cpu_audio
 	$(GHDL) -a --std=08 --workdir=out/cpu_audio $(RTL)/f8/base_pack.vhd \
