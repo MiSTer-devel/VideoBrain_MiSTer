@@ -46,6 +46,7 @@ ENTITY sys_bus IS
     uv_background: OUT uv8;
     uv_x_offset : OUT uv8;
     uv_y_offset : OUT uv8;
+    uv_zoom     : OUT uv8;
 
     uv_obj_addr  : IN  uv8;
     uv_obj_rdata : OUT uv8;
@@ -367,6 +368,7 @@ BEGIN
       background  => uv_background,
       x_offset    => uv_x_offset,
       y_offset    => uv_y_offset,
+      zoom        => uv_zoom,
       obj_addr    => uv_obj_addr,
       obj_rdata   => uv_obj_rdata
       );

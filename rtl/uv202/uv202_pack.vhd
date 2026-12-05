@@ -114,6 +114,7 @@ PACKAGE uv202_pack IS
   CONSTANT REG_X_OFFSET      : natural := 16#F3#;
   CONSTANT REG_Y_OFFSET      : natural := 16#F4#;
   CONSTANT REG_BACKGROUND    : natural := 16#F5#;
+  CONSTANT REG_ZOOM          : natural := 16#F6#;
   CONSTANT REG_COMMAND       : natural := 16#F7#;
 
   CONSTANT REG_X_FREEZE      : natural := 16#F8#;

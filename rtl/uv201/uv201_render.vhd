@@ -27,7 +27,7 @@ ENTITY uv201_render IS
     final_mod  : IN std_logic_vector(7 DOWNTO 0);
     background : IN std_logic_vector(7 DOWNTO 0);
     four_level_intensity : IN std_logic := '0';
-    x_zoom     : IN std_logic;
+    x_shift    : IN uv201_zoom_shift_t;
     video_en   : IN std_logic;
     composer_visible : IN std_logic := '1';
 
@@ -51,7 +51,8 @@ ARCHITECTURE rtl OF uv201_render IS
   SIGNAL shift_color  : std_logic_vector(4 DOWNTO 0) := (OTHERS => '0');
   SIGNAL shift_active : std_logic := '0';
   SIGNAL gap_cnt      : uv8 := (OTHERS => '0');
-  SIGNAL dbl          : std_logic := '0';
+  SIGNAL dot_repeat   : natural RANGE 0 TO 15 := 0;
+  SIGNAL repeat_last  : natural RANGE 0 TO 15;
 
   SIGNAL active     : std_logic;
   SIGNAL need_entry : std_logic;
@@ -100,6 +101,8 @@ BEGIN
     END IF;
   END PROCESS;
 
+  repeat_last <= to_integer(shift_left(to_unsigned(1, 5), x_shift)) - 1;
+
   active     <= NOT hblank AND NOT vblank;
   need_entry <= active AND NOT shift_active AND
                 to_std_logic(gap_cnt = 0) AND fifo_valid;
@@ -112,7 +115,7 @@ BEGIN
       shift_active <= '0';
       shift_cnt    <= 0;
       gap_cnt      <= (OTHERS => '0');
-      dbl          <= '0';
+      dot_repeat   <= 0;
       idx_l <= (OTHERS => '0');
       r_l <= (OTHERS => '0');
       g_l <= (OTHERS => '0');
@@ -124,13 +127,13 @@ BEGIN
           shift_active <= '0';
           shift_cnt    <= 0;
           gap_cnt      <= (OTHERS => '0');
-          dbl          <= '0';
+          dot_repeat   <= 0;
 
         ELSIF shift_active = '1' THEN
-          IF x_zoom = '1' AND dbl = '0' THEN
-            dbl <= '1';
+          IF dot_repeat < repeat_last THEN
+            dot_repeat <= dot_repeat + 1;
           ELSE
-            dbl <= '0';
+            dot_repeat <= 0;
             shift_reg <= shift_reg(6 DOWNTO 0) & '0';
             IF shift_cnt = 0 THEN
               shift_active <= '0';
@@ -152,15 +155,15 @@ BEGIN
           ELSE
             shift_color  <= fifo_entry.color;
             shift_active <= '1';
-            IF x_zoom = '1' THEN
-              -- shift after bit 7 has appeared twice
-              shift_reg <= fifo_entry.payload;
-              shift_cnt <= 7;
-              dbl       <= '1';
+            -- Bit 7 is displayed on the same clock as the FIFO pop.
+            IF x_shift = 0 THEN
+              shift_reg  <= fifo_entry.payload(6 DOWNTO 0) & '0';
+              shift_cnt  <= 6;
+              dot_repeat <= 0;
             ELSE
-              shift_reg <= fifo_entry.payload(6 DOWNTO 0) & '0';
-              shift_cnt <= 6;
-              dbl       <= '0';
+              shift_reg  <= fifo_entry.payload;
+              shift_cnt  <= 7;
+              dot_repeat <= 1;
             END IF;
           END IF;
         END IF;
