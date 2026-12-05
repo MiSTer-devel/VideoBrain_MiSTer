@@ -36,11 +36,7 @@ The [cartridge status](CARTRIDGES.md), [joystick notes](JOYSTICK.md), and [Expan
 
 ### Financier
 
-VideoBrain 20261203 recognizes the complete 8 KiB dump (CRC-32 `5237F97B`)
-and maps both ROM halves. The mapper regression covers reads from both halves
-and checks that writes leave the ROM intact. The older 4 KiB dump can display
-the opening screen but lacks code needed to submit an entry. See the
-[Financier cartridge notes](CARTRIDGES.md#financier).
+VideoBrain 20261203 recognizes the complete 8 KiB dump (CRC-32 `5237F97B`) and maps both ROM halves. The mapper regression covers reads from both halves and checks that writes leave the ROM intact. The older 4 KiB dump can display the opening screen but lacks code needed to submit an entry. See the [Financier cartridge notes](CARTRIDGES.md#financier).
 
 ### Money Minder
 
@@ -100,10 +96,5 @@ Further Music Teacher patch improvements and a possible musical homebrew explori
 
 ### Experimental intensity mapping
 
-Video > Colors defaults to 16 (Original), retaining the established two-level
-palette. The optional 32 (Patent) mode uses both intensity bits for four
-ordered RGB levels. The [Umtech patent](https://patents.google.com/patent/US4232374A/en) specifies four
-intensities; the current numerical levels are experimental and have not been
-matched to analog measurements. See [color values](TINYBASIC-COLORS.md). This
-optional mode changes the BIOS color bars, which use intensity codes 01 and 10.
-Whether the original machine supported four distinct intensities is unresolved.
+Video > Colors defaults to 16 (Original), retaining the established two-level palette. The optional 32 (Patent) mode uses both intensity bits for four ordered RGB levels. The [Umtech patent](https://patents.google.com/patent/US4232374A/en) specifies four intensities; the current numerical levels are experimental and have not been
+matched to analog measurements. See [color values](TINYBASIC-COLORS.md). This optional mode changes the BIOS color bars, which use intensity codes 01 and 10.
