@@ -121,7 +121,7 @@ localparam CONF_STR = {
 	"P1-;",
 	"P1O[45],Colors,16 (Original),32 (Patent);",
 	"P1O[48],HW Scroll,Off (Original),On (Patent);",
-	"P1O[49],Zoom,Off (Original),On (Patent);",
+	"P1O[49],HW Zoom,Off (Original),On (Patent);",
 	"P1-;",
 	"P1O[122:121],Aspect Ratio,Original,Full Screen,[ARC1],[ARC2];",
 	"P1O[125:123],Scale,Normal,V-Integer,HV-Integer-,HV-Integer+,HV-Integer;",
